@@ -51,3 +51,16 @@ BLOG_DIR=restored python -m flask --app app run --port 5051
 ## Проверка
 
 `python -m unittest -v` запускает тесты на временной базе
+
+## Запуск на Render
+
+На бесплатном Web Service укажи команду сборки `pip install -r requirements.txt`
+В переменную DEMO_PASSWORD_HASH положи хеш пароля для учебного автора student, созданный через werkzeug.security.generate_password_hash
+
+Команда запуска
+
+```sh
+python -m flask --app app init-db && python demo.py && gunicorn --bind "0.0.0.0:$PORT" app:app
+```
+
+При первом старте в ленте появятся две записи. На бесплатном тарифе новые записи пропадают после сна сервиса, перезапуска или деплоя
