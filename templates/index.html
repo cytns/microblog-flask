@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Микроблог</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Микроблог</h1>
+    <form method="post" action="{{ url_for('publish') }}">
+      <label>Запись<textarea name="body" maxlength="500" required>{{ body }}</textarea></label>
+      <div class="author">
+        <label>Логин<input name="login" maxlength="40" autocomplete="username" value="{{ login }}" required></label>
+        <label>Пароль<input type="password" name="password" autocomplete="current-password" required></label>
+      </div>
+      {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+      <button>Опубликовать</button>
+    </form>
+    <h2>Лента</h2>
+    {% for post in posts %}
+      <article>
+        <header><strong>{{ post.login }}</strong> <small>{{ post.created_at }} UTC</small></header>
+        <p>{{ post.body }}</p>
+      </article>
+    {% else %}
+      <p>Пока нет записей</p>
+    {% endfor %}
+  </main>
+</body>
+</html>
