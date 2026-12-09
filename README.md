@@ -2,6 +2,8 @@
 
 Учебный проект на Flask и SQLite для практики ПМ.11
 
+[Микроблог на Render](https://microblog-flask-qs43.onrender.com/)
+
 За основу взял [микроблог на Flask](https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-i-hello-world) из [списка проектов](https://github.com/practical-tutorials/project-based-learning#python)
 
 ## Что храню в базе
